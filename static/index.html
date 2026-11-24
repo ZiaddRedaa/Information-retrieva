@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IR Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">IR</span> IR Workbench</div>
+      <nav aria-label="Workspace">
+        <button data-view="search" aria-current="page">Query Lab</button>
+        <button data-view="documents">Documents</button>
+        <button data-view="index">Positional Index</button>
+        <p style="color: rgb(97, 107, 47);">TERM STATISTICS</p>
+        <button data-view="tf">Term Frequency</button>
+        <button data-view="weighted">Weighted TF</button>
+        <button data-view="df">DF &amp; IDF</button>
+        <button data-view="tfidf">TF–IDF</button>
+        <button data-view="lengths">Vector Lengths</button>
+        <button data-view="normalized">Normalized TF–IDF</button>
+      </nav>
+      <div class="sidebar-footer">Information Retrieval</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="collection"><span id="source">Loading collection</span></div>
+        <button id="open-dataset" class="secondary" type="button">Change dataset</button>
+      </header>
+      <div class="workspace">
+        <div class="heading"><div><p class="eyebrow">INFORMATION RETRIEVAL</p><h1 id="view-title">Query Lab</h1></div><p id="counts"></p></div>
+        <p id="message" role="status" hidden></p>
+        <section id="search">
+          <form id="query-form" class="panel query-form">
+            <div class="panel-head"><h2>Search the collection</h2></div>
+            <div class="query-fields">
+              <label class="query-type">Query type
+                <select id="query-type">
+                  <option value="advanced">Advanced expression</option>
+                  <option value="phrase">Exact phrase</option>
+                  <option value="and">Boolean AND</option>
+                  <option value="or">Boolean OR</option>
+                  <option value="and_not">Boolean AND NOT</option>
+                  <option value="not">Boolean NOT</option>
+                </select>
+              </label>
+              <label id="expression-field">Search query
+                <input id="expression" placeholder="Enter words or phrases" aria-describedby="query-help" required>
+              </label>
+              <label id="first-field" hidden><span id="first-label">First phrase</span>
+                <input id="first-phrase" placeholder="Enter words or a phrase" disabled>
+              </label>
+              <label id="second-field" hidden><span id="second-label">Second phrase</span>
+                <input id="second-phrase" placeholder="Enter words or a phrase" disabled>
+              </label>
+              <button class="primary" id="run-query" disabled>Run query <span aria-hidden="true">↗</span></button>
+            </div>
+            <div id="query-tools" class="query-tools" role="group" aria-label="Insert query operators">
+              <button type="button" data-token="AND">AND</button>
+              <button type="button" data-token="OR">OR</button>
+              <button type="button" data-token="NOT">NOT</button>
+              <button type="button" data-token="(" aria-label="Insert opening parenthesis">(</button>
+              <button type="button" data-token=")" aria-label="Insert closing parenthesis">)</button>
+              <span id="query-help">Use uppercase operators and quotes for an exact phrase containing an operator.</span>
+            </div>
+          </form>
+          <section id="results" class="panel" aria-live="polite"></section>
+          <section id="weights" class="panel" hidden></section>
+        </section>
+        <section id="data-view" class="panel" hidden>
+          <div class="panel-head"><h2 id="table-title"></h2><input id="filter" type="search" placeholder="Filter rows" aria-label="Filter rows"></div>
+          <div id="data-table" class="table-scroll"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dataset-dialog">
+    <div class="panel-head"><h2>Change dataset</h2><button class="secondary" id="close-dataset" type="button" aria-label="Close">×</button></div>
+    <div class="dialog-content">
+      <p>Each file becomes one searchable document. Supported formats include TXT, Markdown, CSV, TSV, JSON, HTML, PDF and DOCX.</p>
+      <div class="upload-options">
+        <label>Upload files<input id="files" type="file" multiple accept=".txt,.md,.csv,.tsv,.json,.html,.htm,.pdf,.docx"></label>
+        <label>Upload a folder<input id="folder" type="file" webkitdirectory multiple></label>
+      </div>
+      <form id="path-form">
+        <label>Or use a local file or folder path<input id="path" placeholder="D:\Documents\Dataset" required></label>
+        <button class="primary">Load path</button>
+      </form>
+      <p id="dataset-message" role="status" hidden></p>
+    </div>
+  </dialog>
+</body>
+</html>
